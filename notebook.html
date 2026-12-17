@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sổ Tay Prompt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=Noto+Sans+Mono&family=Be+Vietnam+Pro&family=Lora&family=Merriweather&family=Playfair+Display&family=Caveat&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html-docx-js/0.3.1/html-docx.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/turndown/7.1.2/turndown.min.js"></script>
+<style>
+:root{--bg:#f0f4f9;--srf:#e8eef7;--pan:#fff;--ink:#1f2430;--mut:#5f6b7e;--line:#dde3ee;--ac:#0b57d0;--ac2:#d3e3fd;--hl:#fde68a;--sh:0 1px 3px #1f243014,0 4px 16px #1f24300d}
+@media(prefers-color-scheme:dark){:root{--bg:#111318;--srf:#1e2230;--pan:#1a1d27;--ink:#e6e9f2;--mut:#9aa4ba;--line:#2c3244;--ac:#a8c7fa;--ac2:#2b3f66;--hl:#fde68a;--sh:0 1px 3px #0008,0 6px 20px #0006}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 'Noto Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{background:transparent;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:500;transition:background .15s,box-shadow .15s}
+button:hover,select:hover{background:color-mix(in srgb,var(--ac) 10%,transparent)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.on{background:var(--ac2);color:var(--ink);font-weight:600}
+button.pri{background:var(--ac);color:var(--pan);font-weight:600;padding:8px 18px}button.pri:hover{background:var(--ac);box-shadow:0 2px 10px color-mix(in srgb,var(--ac) 45%,transparent)}
+input,textarea,select{background:var(--pan)}
+input:not([type=color]):not([type=checkbox]),textarea{border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+input:not([type=color]):not([type=checkbox]):focus,textarea:focus{border-color:var(--ac)}
+textarea{width:100%;resize:vertical}
+label{display:block;margin:14px 0 5px;color:var(--mut);font-size:12.5px;font-weight:600}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 20px 6px}
+header h1{font:700 18px 'Noto Sans';margin:0 12px 0 0;display:flex;align-items:center;gap:10px;letter-spacing:-.01em;white-space:nowrap}
+header h1::before{content:"";width:30px;height:30px;border-radius:9px;background:linear-gradient(var(--hl),var(--hl)) 8px 9px/14px 3px no-repeat,linear-gradient(var(--hl),var(--hl)) 8px 15px/9px 3px no-repeat,linear-gradient(var(--hl),var(--hl)) 8px 21px/12px 3px no-repeat,var(--ac)}
+#title{font:600 16px 'Noto Sans';min-width:180px;flex:1;max-width:360px;border-color:transparent!important;background:transparent;border-radius:10px}
+#title:hover{background:var(--srf)}#title:focus{background:var(--pan)}
+header>button:not(.pri),.menu>button:not(.pri){background:var(--srf)}
+header>button:hover,.menu>button:not(.pri):hover{background:var(--ac2)}
+.tb{display:flex;flex-wrap:wrap;gap:2px;align-items:center;margin:6px 20px 0;padding:6px 10px;background:var(--srf);border-radius:20px;position:relative;z-index:3}
+.tb .sep{width:1px;height:20px;background:var(--line);margin:0 6px}
+.tb button{min-width:34px;height:34px;padding:0 9px;border-radius:10px}.tb button:hover{background:var(--ac2)}
+.tb select{height:34px;border-radius:10px;padding:0 8px;background:transparent}.tb select:hover{background:var(--ac2)}
+.tb input[type=color]{padding:0;width:28px;height:28px;border:3px solid var(--pan);box-shadow:0 0 0 1px var(--line);border-radius:50%;background:none;cursor:pointer;margin:0 3px}
+main{flex:1;display:flex;min-height:0;gap:16px;padding:14px 20px 20px}
+#desk{flex:1;overflow:auto;padding:6px 10px 48px;text-align:center}
+#page{display:inline-block;text-align:left;color:#1f2430;background:#fff;box-shadow:0 1px 3px #1f243026,0 12px 40px #1f243026;border-radius:4px;padding:22mm 20mm;outline:0;font:16px/1.75 'Noto Sans',sans-serif;transform-origin:top center;overflow-wrap:anywhere}
+#page h1,#page h2,#page h3{line-height:1.3;letter-spacing:-.015em;font-weight:700}#page h1{font-size:2em}#page h3{margin:1.3em 0 .25em;color:#0b57d0}
+#page blockquote{margin:1em 0;padding:.3em 1.1em;border-left:4px solid #fbbf24;background:#fffbeb;border-radius:0 8px 8px 0}
+#page pre{background:#f1f4f9;padding:12px 14px;border-radius:10px;font-family:'Noto Sans Mono',monospace}
+#page img{max-width:100%;border-radius:6px}#page table{border-collapse:collapse}#page td,#page th{border:1px solid #cfd6e4;padding:6px 10px}
+#side{width:350px;background:var(--pan);border-radius:24px;box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden}
+#side nav{display:flex;gap:4px;padding:10px;background:var(--pan)}#side nav button{flex:1;padding:9px}
+.pane{padding:0 18px 18px;overflow:auto;flex:1}.hide{display:none!important}
+.sym{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}.sym button{min-width:36px;font-size:16px;padding:4px 8px;background:var(--srf);border-radius:10px;font-weight:400}
+.sym button:hover{background:var(--hl);color:#1f2430}
+#aiout{white-space:pre-wrap;background:var(--srf);border-radius:16px;padding:14px;margin-top:14px;min-height:90px;font-size:13.5px;line-height:1.65}
+dialog{border:0;border-radius:28px;background:var(--pan);color:var(--ink);width:min(680px,94vw);max-height:88vh;padding:28px;box-shadow:0 24px 80px #0005}
+dialog::backdrop{background:#0b1022a0;backdrop-filter:blur(4px)}dialog h3{font:700 22px 'Noto Sans';letter-spacing:-.01em}
+dialog button:not(.pri){background:var(--srf)}
+.row{display:flex;gap:8px}.row>*{flex:1}.menu{position:relative}
+.menu div{position:absolute;right:0;top:calc(100% + 8px);background:var(--pan);box-shadow:0 6px 30px #1f243033;border:1px solid var(--line);border-radius:16px;padding:6px;z-index:9;display:none;min-width:180px}
+.menu.open div{display:block}.menu div button{display:block;width:100%;text-align:left;border-radius:10px;background:transparent!important}.menu div button:hover{background:var(--ac2)!important}
+@media(max-width:820px){header{padding:8px 10px 4px}.tb{margin:4px 10px 0}main{padding:8px 10px}#side{position:fixed;inset:auto 8px 8px 8px;width:auto;height:50vh;z-index:5}#desk{padding:4px 0 56vh}}
+@media print{body>*:not(main),#side{display:none!important}body{display:block;background:#fff}main{padding:0;display:block}#desk{padding:0;overflow:visible}#page{box-shadow:none;zoom:1!important}}
+</style>
+</head>
+<body>
+<header>
+ <h1>Sổ Tay Prompt</h1>
+ <input id="title" value="Tài liệu không tên" aria-label="Tên tài liệu">
+ <button id="bNew">+ Mới</button>
+ <button id="bWiz" title="Bật/tắt bộ câu hỏi khi tạo tài liệu mới">Hỏi đáp: Bật</button>
+ <span style="flex:1"></span>
+ <div class="menu" id="mExp"><button class="pri">Xuất file ▾</button><div>
+  <button data-x="pdf">PDF (.pdf)</button><button data-x="docx">Word (.docx)</button><button data-x="md">Markdown (.md)</button><button data-x="txt">Văn bản (.txt)</button><button data-x="html">HTML (.html)</button></div></div>
+ <div class="menu" id="mCl"><button>Lưu đám mây ▾</button><div>
+  <button data-c="gd">Google Drive</button><button data-c="od">OneDrive</button></div></div>
+ <button id="bShare">Chia sẻ</button><button id="bPrint">In</button><button id="bSet">Cài đặt</button>
+</header>
+<div class="tb" id="tb">
+ <button data-k="undo" title="Hoàn tác">↶</button><button data-k="redo" title="Làm lại">↷</button><i class="sep"></i>
+ <select id="fam" title="Phông chữ"></select>
+ <select id="fsz" title="Cỡ chữ"></select>
+ <select id="blk" title="Kiểu đoạn"><option value="p">Đoạn</option><option value="h1">Tiêu đề 1</option><option value="h2">Tiêu đề 2</option><option value="h3">Tiêu đề 3</option><option value="blockquote">Trích dẫn</option><option value="pre">Mã</option></select><i class="sep"></i>
+ <button data-k="bold"><b>B</b></button><button data-k="italic"><i>I</i></button><button data-k="underline"><u>U</u></button><button data-k="strikeThrough"><s>S</s></button>
+ <button data-k="subscript">x₂</button><button data-k="superscript">x²</button>
+ <input type="color" id="fc" value="#111111" title="Màu chữ"><input type="color" id="bc" value="#fff176" title="Màu nền chữ"><i class="sep"></i>
+ <button data-k="justifyLeft">⇤</button><button data-k="justifyCenter">↔</button><button data-k="justifyRight">⇥</button><button data-k="justifyFull">☰</button>
+ <button data-k="insertUnorderedList">• List</button><button data-k="insertOrderedList">1. List</button><i class="sep"></i>
+ <button id="bImg">Ảnh</button><button id="bTbl">Bảng</button><button id="bLnk">Link</button><button data-k="removeFormat">Xóa định dạng</button><i class="sep"></i>
+ <select id="psz" title="Khổ giấy"><option>A4</option><option>A3</option><option>A5</option><option>Letter</option></select>
+ <select id="por" title="Hướng giấy"><option value="p">Dọc</option><option value="l">Ngang</option></select>
+ <select id="zm" title="Thu phóng"><option value=".7">70%</option><option value=".85">85%</option><option value="1" selected>100%</option><option value="1.2">120%</option></select>
+</div>
+<main>
+ <div id="desk"><div id="page" contenteditable="true" spellcheck="true"></div></div>
+ <aside id="side">
+  <nav><button data-p="ai" class="on">AI gợi ý</button><button data-p="sym">Ký tự</button></nav>
+  <div class="pane" id="p-ai">
+   <label>Yêu cầu nhanh</label>
+   <div class="sym">
+    <button data-a="Phân tích prompt/văn bản sau: chỉ ra điểm yếu, thiếu sót, mơ hồ và đề xuất cải thiện cụ thể.">Phân tích</button>
+    <button data-a="Viết lại prompt/văn bản sau cho rõ ràng, đầy đủ ngữ cảnh, có cấu trúc, giữ nguyên ý định.">Tối ưu</button>
+    <button data-a="Gợi ý 5 câu hỏi làm rõ mà tôi nên trả lời thêm để prompt/văn bản sau hiệu quả hơn.">Hỏi thêm</button>
+    <button data-a="Tóm tắt ngắn gọn văn bản sau.">Tóm tắt</button>
+    <button data-a="Viết tiếp văn bản sau, giữ giọng văn.">Viết tiếp</button></div>
+   <label>Hoặc nhập yêu cầu riêng</label><textarea id="aiq" rows="3" placeholder="Ví dụ: chuyển thành checklist..."></textarea>
+   <label><input type="checkbox" id="selOnly" checked style="width:auto"> Chỉ dùng phần đang bôi đen (nếu có)</label>
+   <button class="pri" id="aiGo" style="width:100%">Gửi cho AI</button>
+   <div id="aiout">Kết quả sẽ hiện ở đây. Cần điền API trong Cài đặt.</div>
+   <div class="row" style="margin-top:8px"><button id="aiIns">Chèn vào trang</button><button id="aiRep">Thay phần chọn</button></div>
+  </div>
+  <div class="pane hide" id="p-sym"></div>
+ </aside>
+</main>
+
+<dialog id="dWiz"><h3 style="margin-top:0">Soạn prompt: trả lời nhanh để tạo khung tài liệu</h3><div id="wizBody"></div>
+ <div class="row" style="margin-top:14px"><button id="wizSkip">Bỏ qua, trang trắng</button><button class="pri" id="wizGo">Tạo prompt</button></div></dialog>
+
+<dialog id="dSet"><h3 style="margin-top:0">Cài đặt</h3>
+ <b>Nhà cung cấp AI</b>
+ <label>Mẫu có sẵn</label><select id="prov"><option value="">Tùy chỉnh</option><option>OpenAI</option><option>OpenRouter</option><option>Gemini</option><option>Groq</option><option>Anthropic</option></select>
+ <label>Loại API</label><select id="ptype"><option value="oa">Tương thích OpenAI (/chat/completions)</option><option value="an">Anthropic (/messages)</option></select>
+ <label>Địa chỉ (Base URL)</label><input id="aurl" style="width:100%" placeholder="https://api.openai.com/v1">
+ <div class="row"><div><label>Model</label><input id="amod" style="width:100%"></div><div><label>Giới hạn token</label><input id="atok" type="number" style="width:100%"></div><div><label>Temperature</label><input id="atmp" type="number" step=".1" style="width:100%"></div></div>
+ <label>API key (chỉ lưu trong trình duyệt của bạn)</label><input id="akey" type="password" style="width:100%">
+ <label>System prompt mặc định</label><textarea id="asys" rows="2"></textarea>
+ <hr style="border-color:var(--line);margin:16px 0"><b>Bộ câu hỏi khi tạo tài liệu mới</b>
+ <label><input type="checkbox" id="wizOn" style="width:auto"> Bật sẵn hỏi đáp khi bấm “Mới”</label>
+ <label>Mỗi dòng một câu hỏi (thêm, sửa, xóa tùy ý)</label><textarea id="qs" rows="8"></textarea>
+ <hr style="border-color:var(--line);margin:16px 0"><b>Lưu đám mây (OAuth Client ID)</b>
+ <label>Google Client ID (Web, bật Drive API, thêm URL trang này vào Authorized redirect URIs)</label><input id="gid" style="width:100%">
+ <label>Microsoft Application (client) ID (nền tảng SPA, quyền Files.ReadWrite)</label><input id="mid" style="width:100%">
+ <div class="row" style="margin-top:16px"><button id="setX">Đóng</button><button class="pri" id="setS">Lưu cài đặt</button></div></dialog>
+<input type="file" id="fImg" accept="image/*" class="hide">
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pg=$('#page');
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const DEFQ=["Dự án / chủ đề là gì?","Mục tiêu cuối cùng bạn muốn đạt được?","Đối tượng sử dụng hoặc người đọc?","AI nên đóng vai gì?","Bối cảnh và dữ liệu liên quan?","Định dạng đầu ra mong muốn?","Giọng văn, phong cách?","Ràng buộc và điều cần tránh?","Ví dụ mẫu (nếu có)?"];
+const PRESETS={OpenAI:['oa','https://api.openai.com/v1','gpt-4o-mini'],OpenRouter:['oa','https://openrouter.ai/api/v1','openai/gpt-4o-mini'],Gemini:['oa','https://generativelanguage.googleapis.com/v1beta/openai','gemini-2.0-flash'],Groq:['oa','https://api.groq.com/openai/v1','llama-3.3-70b-versatile'],Anthropic:['an','https://api.anthropic.com/v1','claude-sonnet-4-5']};
+let cfg=Object.assign({type:'oa',url:'',model:'',tok:1500,tmp:.7,key:'',sys:'Bạn là trợ lý soạn thảo prompt và tài liệu. Trả lời bằng tiếng Việt, rõ ràng, súc tích.',wiz:true,qs:DEFQ,gid:'',mid:''},LS('nb_cfg')||{});
+const saveCfg=()=>LS('nb_cfg',cfg);
+function toast(m){const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;z-index:99';document.body.append(t);setTimeout(()=>t.remove(),2600)}
+/* editor */
+const cmd=(c,v)=>{pg.focus();document.execCommand(c,false,v)};
+$$('#tb [data-k]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>cmd(b.dataset.k)});
+const FONTS=['Noto Sans','Noto Serif','Noto Sans Mono','Be Vietnam Pro','Lora','Merriweather','Playfair Display','Caveat','Times New Roman','Arial'];
+$('#fam').innerHTML=FONTS.map(f=>`<option style="font-family:'${f}'">${f}</option>`).join('');
+$('#fam').onchange=e=>cmd('fontName',e.target.value);
+$('#fsz').innerHTML=[10,12,14,16,18,20,24,28,32,40,48,64].map(n=>`<option ${n==16?'selected':''}>${n}</option>`).join('');
+$('#fsz').onchange=e=>{cmd('fontSize',7);$$('#page font[size="7"]').forEach(f=>{f.removeAttribute('size');f.style.fontSize=e.target.value+'px'})};
+$('#blk').onchange=e=>cmd('formatBlock',e.target.value);
+$('#fc').oninput=e=>cmd('foreColor',e.target.value);$('#bc').oninput=e=>cmd('hiliteColor',e.target.value);
+$('#bImg').onclick=()=>$('#fImg').click();
+$('#fImg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>cmd('insertImage',r.result);r.readAsDataURL(f);e.target.value=''};
+$('#bTbl').onclick=()=>{const r=+prompt('Số hàng?',3),c=+prompt('Số cột?',3);if(!r||!c)return;cmd('insertHTML','<table>'+('<tr>'+'<td>&nbsp;</td>'.repeat(c)+'</tr>').repeat(r)+'</table><p></p>')};
+$('#bLnk').onclick=()=>{const u=prompt('Địa chỉ liên kết:','https://');if(u)cmd('createLink',u)};
+/* page */
+const SZ={A4:[210,297],A3:[297,420],A5:[148,210],Letter:[216,279]};
+function layout(){const [w,h]=SZ[$('#psz').value],l=$('#por').value=='l';pg.style.width=(l?h:w)+'mm';pg.style.minHeight=(l?w:h)+'mm';pg.style.zoom=$('#zm').value;LS('nb_lay',[$('#psz').value,$('#por').value])}
+['#psz','#por','#zm'].forEach(s=>$(s).onchange=layout);
+const L=LS('nb_lay');if(L){$('#psz').value=L[0];$('#por').value=L[1]}layout();
+/* autosave */
+const doc0=LS('nb_doc');if(doc0){pg.innerHTML=doc0.h;$('#title').value=doc0.t}else pg.innerHTML='<h1>Chào mừng đến Sổ Tay Prompt</h1><p>Bấm <b>+ Mới</b> để trả lời bộ câu hỏi và tạo khung prompt, hoặc cứ gõ tại đây.</p>';
+let tm;const sv=()=>{clearTimeout(tm);tm=setTimeout(()=>LS('nb_doc',{h:pg.innerHTML,t:$('#title').value}),400)};
+pg.oninput=sv;$('#title').oninput=sv;
+/* symbols */
+const SYM={'Toán':'± ∓ × ÷ ≠ ≈ ≡ ≤ ≥ ∞ √ ∛ ∑ ∏ ∫ ∬ ∮ ∂ ∇ ∆ ∈ ∉ ⊂ ⊃ ∪ ∩ ∅ ∀ ∃ ∴ ∵ → ⇒ ⇔ ↔ ¼ ½ ¾ ⁿ ² ³ ₀ ₁ ₂ ₃ ‰ ° ′ ″ ∠ ⊥ ∥ ∝ ℝ ℕ ℤ ℚ ℂ','Hy Lạp':'α β γ δ ε ζ η θ ι κ λ μ ν ξ π ρ σ τ υ φ χ ψ ω Γ Δ Θ Λ Ξ Π Σ Φ Ψ Ω','Vật lí':'ℏ ħ Å Ω µ ° ℃ ℉ ⃗ → ⟶ ⇌ ∝ ≪ ≫ ⊗ ⊕ ⊙ ⟨ ⟩ ⎯ ⌀ ⚛ ☢ ⚡ ℓ','Hóa/Khác':'⇄ ↑ ↓ ⁺ ⁻ ₄ ₅ ₆ © ® ™ § ¶ † ‡ • ★ ☆ ✓ ✗ € £ ¥ ₫ « » “ ” ‘ ’ … –'};
+$('#p-sym').innerHTML=Object.entries(SYM).map(([k,v])=>`<label>${k}</label><div class="sym">${v.split(' ').map(c=>`<button>${c}</button>`).join('')}</div>`).join('');
+$('#p-sym').onmousedown=e=>e.preventDefault();$('#p-sym').onclick=e=>{if(e.target.tagName=='BUTTON')cmd('insertText',e.target.textContent)};
+$$('#side nav button').forEach(b=>b.onclick=()=>{$$('#side nav button').forEach(x=>x.classList.toggle('on',x==b));$('#p-ai').classList.toggle('hide',b.dataset.p!='ai');$('#p-sym').classList.toggle('hide',b.dataset.p!='sym')});
+/* wizard */
+function wizUI(){$('#bWiz').textContent='Hỏi đáp: '+(cfg.wiz?'Bật':'Tắt');$('#bWiz').classList.toggle('on',cfg.wiz)}wizUI();
+$('#bWiz').onclick=()=>{cfg.wiz=!cfg.wiz;saveCfg();wizUI()};
+$('#bNew').onclick=()=>{if(cfg.wiz){$('#wizBody').innerHTML=cfg.qs.map((q,i)=>`<label>${i+1}. ${q}</label><textarea rows="2" data-q="${q.replace(/"/g,'&quot;')}"></textarea>`).join('');$('#dWiz').showModal()}else blank()};
+function blank(){if(!confirm('Tạo tài liệu mới? Nội dung hiện tại sẽ bị xóa.'))return;pg.innerHTML='<p><br></p>';$('#title').value='Tài liệu không tên';sv()}
+$('#wizSkip').onclick=()=>{$('#dWiz').close();blank()};
+$('#wizGo').onclick=()=>{const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ const a=$$('#wizBody textarea').filter(t=>t.value.trim());
+ pg.innerHTML='<h1>Prompt</h1>'+a.map(t=>`<h3>${esc(t.dataset.q.replace(/\?$/,''))}</h3><p>${esc(t.value).replace(/\n/g,'<br>')}</p>`).join('')+'<h3>Yêu cầu cho AI</h3><p>Dựa trên các thông tin trên, hãy thực hiện nhiệm vụ và hỏi lại tôi nếu còn thiếu dữ liệu.</p>';
+ const p=a[0];if(p)$('#title').value=p.value.slice(0,50);$('#dWiz').close();sv()};
+/* export */
+const FN=()=>($('#title').value.trim()||'tai-lieu').replace(/[\\/:*?"<>|]/g,'-');
+const full=()=>`<html><head><meta charset="utf-8"><title>${FN()}</title></head><body style="font-family:'${$('#fam').value}',sans-serif">${pg.innerHTML}</body></html>`;
+async function blobOf(x){
+ if(x=='txt')return new Blob([pg.innerText],{type:'text/plain'});
+ if(x=='md'){const t=new TurndownService({headingStyle:'atx'});return new Blob([t.turndown(pg.innerHTML)],{type:'text/markdown'})}
+ if(x=='html')return new Blob([full()],{type:'text/html'});
+ if(x=='docx')return htmlDocx.asBlob(full(),{orientation:$('#por').value=='l'?'landscape':'portrait'});
+ const [w,h]=SZ[$('#psz').value],l=$('#por').value=='l',c=pg.cloneNode(true);c.removeAttribute('contenteditable');
+ c.style.cssText=`width:${(l?h:w)-30}mm;padding:0;zoom:1;box-shadow:none;background:#fff;color:#111;font:16px/1.75 'Noto Sans',sans-serif`;
+ const f=$('#psz').value=='Letter'?'letter':$('#psz').value.toLowerCase();
+ return html2pdf().set({margin:15,html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:f,orientation:l?'landscape':'portrait'},pagebreak:{mode:['css','legacy']}}).from(c).outputPdf('blob')}
+function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const menus=$$('.menu');menus.forEach(m=>m.firstElementChild.onclick=e=>{e.stopPropagation();menus.forEach(x=>x!=m&&x.classList.remove('open'));m.classList.toggle('open')});
+document.onclick=()=>menus.forEach(m=>m.classList.remove('open'));
+$$('[data-x]').forEach(b=>b.onclick=async()=>{toast('Đang tạo '+b.dataset.x.toUpperCase()+'...');try{dl(await blobOf(b.dataset.x),FN()+'.'+b.dataset.x)}catch(e){toast('Lỗi xuất file: '+e.message)}});
+function printNow(){const [w,h]=SZ[$('#psz').value],s=document.getElementById('ps')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'ps'}));s.textContent=`@page{size:${$('#psz').value=='Letter'?'letter':$('#psz').value} ${$('#por').value=='l'?'landscape':'portrait'};margin:12mm}@media print{#page{padding:0!important;width:auto!important;min-height:0!important}}`;print()}
+$('#bPrint').onclick=printNow;
+$('#bShare').onclick=async()=>{const txt=pg.innerText;try{const f=new File([await blobOf('md')],FN()+'.md',{type:'text/markdown'});if(navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f],title:FN()});if(navigator.share)return await navigator.share({title:FN(),text:txt})}catch(e){if(e.name=='AbortError')return}
+ try{await navigator.clipboard.writeText(txt);toast('Đã sao chép nội dung. Dán vào nơi cần chia sẻ.')}catch(e){toast('Hãy xuất file rồi gửi đi.')}};
+/* cloud (OAuth implicit, chạy hoàn toàn trên trình duyệt) */
+const redirect=()=>location.origin+location.pathname;
+(function(){const h=new URLSearchParams(location.hash.slice(1));if(h.get('access_token')){sessionStorage.setItem('tok_'+h.get('state'),h.get('access_token'));history.replaceState(null,'',redirect());setTimeout(()=>{toast('Đã kết nối. Bấm lưu lần nữa để tải lên.')},300)}})();
+async function cloud(p){
+ let t=sessionStorage.getItem('tok_'+p);
+ if(!t){const id=p=='gd'?cfg.gid:cfg.mid;if(!id)return toast('Hãy điền Client ID trong Cài đặt trước.');sv();
+  location.href=p=='gd'?'https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:id,redirect_uri:redirect(),response_type:'token',scope:'https://www.googleapis.com/auth/drive.file',state:'gd'}):
+  'https://login.microsoftonline.com/common/oauth2/v2.0/authorize?'+new URLSearchParams({client_id:id,redirect_uri:redirect(),response_type:'token',scope:'Files.ReadWrite',state:'od'});return}
+ const fmt=prompt('Lưu dưới dạng (docx, pdf, md, txt, html)?','docx');if(!fmt)return;toast('Đang tải lên...');
+ try{const b=await blobOf(fmt),n=FN()+'.'+fmt;let r;
+  if(p=='gd'){const f=new FormData();f.append('metadata',new Blob([JSON.stringify({name:n})],{type:'application/json'}));f.append('file',b);r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{Authorization:'Bearer '+t},body:f})}
+  else r=await fetch('https://graph.microsoft.com/v1.0/me/drive/root:/SoTayPrompt/'+encodeURIComponent(n)+':/content',{method:'PUT',headers:{Authorization:'Bearer '+t},body:b});
+  if(r.status==401){sessionStorage.removeItem('tok_'+p);return toast('Phiên hết hạn, hãy bấm lưu lại để đăng nhập.')}
+  if(!r.ok)throw new Error(await r.text());toast('Đã lưu lên '+(p=='gd'?'Google Drive':'OneDrive'))}catch(e){toast('Lỗi: '+String(e.message).slice(0,120))}}
+$$('[data-c]').forEach(b=>b.onclick=()=>cloud(b.dataset.c));
+/* settings */
+const fill=()=>{$('#ptype').value=cfg.type;$('#aurl').value=cfg.url;$('#amod').value=cfg.model;$('#atok').value=cfg.tok;$('#atmp').value=cfg.tmp;$('#akey').value=cfg.key;$('#asys').value=cfg.sys;$('#wizOn').checked=cfg.wiz;$('#qs').value=cfg.qs.join('\n');$('#gid').value=cfg.gid;$('#mid').value=cfg.mid};
+$('#bSet').onclick=()=>{fill();$('#dSet').showModal()};$('#setX').onclick=()=>$('#dSet').close();
+$('#prov').onchange=e=>{const p=PRESETS[e.target.value];if(p){$('#ptype').value=p[0];$('#aurl').value=p[1];$('#amod').value=p[2]}};
+$('#setS').onclick=()=>{cfg=Object.assign(cfg,{type:$('#ptype').value,url:$('#aurl').value.trim().replace(/\/$/,''),model:$('#amod').value.trim(),tok:+$('#atok').value||1500,tmp:+$('#atmp').value,key:$('#akey').value.trim(),sys:$('#asys').value,wiz:$('#wizOn').checked,qs:$('#qs').value.split('\n').map(s=>s.trim()).filter(Boolean),gid:$('#gid').value.trim(),mid:$('#mid').value.trim()});saveCfg();wizUI();$('#dSet').close();toast('Đã lưu cài đặt')};
+/* AI */
+let aiText='',selRange=null;document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&pg.contains(s.anchorNode)&&!s.isCollapsed)selRange=s.getRangeAt(0).cloneRange()});
+async function ask(msg){
+ if(!cfg.url||!cfg.key)throw new Error('Chưa cấu hình API trong Cài đặt.');
+ if(cfg.type=='an'){const r=await fetch(cfg.url+'/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':cfg.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:cfg.model,max_tokens:cfg.tok,temperature:cfg.tmp,system:cfg.sys,messages:[{role:'user',content:msg}]})});const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);return j.content.map(c=>c.text||'').join('')}
+ const r=await fetch(cfg.url+'/chat/completions',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+cfg.key},body:JSON.stringify({model:cfg.model,max_tokens:cfg.tok,temperature:cfg.tmp,messages:[{role:'system',content:cfg.sys},{role:'user',content:msg}]})});
+ const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);return j.choices[0].message.content}
+async function runAI(inst){const sel=selRange&&$('#selOnly').checked?selRange.toString():'';const body=sel||pg.innerText;$('#aiout').textContent='Đang suy nghĩ...';
+ try{aiText=await ask(inst+'\n\n---\n'+body);$('#aiout').textContent=aiText}catch(e){$('#aiout').textContent='Lỗi: '+e.message}}
+$$('[data-a]').forEach(b=>b.onclick=()=>runAI(b.dataset.a));
+$('#aiGo').onclick=()=>$('#aiq').value.trim()?runAI($('#aiq').value):toast('Hãy nhập yêu cầu hoặc chọn nút nhanh.');
+$('#aiIns').onclick=()=>{if(!aiText)return;pg.focus();document.execCommand('insertText',false,'\n'+aiText);sv()};
+$('#aiRep').onclick=()=>{if(!aiText||!selRange)return toast('Hãy bôi đen đoạn cần thay.');const s=getSelection();s.removeAllRanges();s.addRange(selRange);cmd('insertText',aiText);sv()};
+</script>
+</body>
+</html>
