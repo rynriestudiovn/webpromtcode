@@ -4,73 +4,73 @@
 <meta charset="utf-8">
 <title>Sổ Tay Prompt</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=Noto+Sans+Mono&family=Be+Vietnam+Pro&family=Lora&family=Merriweather&family=Playfair+Display&family=Caveat&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;700&family=Baloo+2:wght@500;700&family=Mali&family=Itim&family=Patrick+Hand&family=Pacifico&family=Dancing+Script:wght@500;700&family=Lobster&family=Lexend&family=Montserrat&family=Roboto+Slab&family=Noto+Sans&family=Noto+Serif&family=Noto+Sans+Mono&family=Be+Vietnam+Pro&family=Lora&family=Merriweather&family=Playfair+Display&family=Caveat&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html-docx-js/0.3.1/html-docx.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/turndown/7.1.2/turndown.min.js"></script>
 <style>
-:root{--bg:#f0f4f9;--srf:#e8eef7;--pan:#fff;--ink:#1f2430;--mut:#5f6b7e;--line:#dde3ee;--ac:#0b57d0;--ac2:#d3e3fd;--hl:#fde68a;--sh:0 1px 3px #1f243014,0 4px 16px #1f24300d}
-@media(prefers-color-scheme:dark){:root{--bg:#111318;--srf:#1e2230;--pan:#1a1d27;--ink:#e6e9f2;--mut:#9aa4ba;--line:#2c3244;--ac:#a8c7fa;--ac2:#2b3f66;--hl:#fde68a;--sh:0 1px 3px #0008,0 6px 20px #0006}}
+:root{--bg:#fff4f6;--dot:#ffe1ea;--pan:#fff;--srf:#fff0f4;--ink:#4b3b57;--mut:#957fa6;--line:#f7dce6;--ac:#ff7aa8;--ac2:color-mix(in srgb,var(--ac) 16%,var(--pan));--hl:#ffe9a8;--sh:0 4px 0 var(--line),0 12px 28px #ff7aa81c}
+:root.dk{--bg:#241b2e;--dot:#2e2340;--pan:#32253f;--srf:#3b2c4a;--ink:#fbeaf3;--mut:#bba5cc;--line:#4a3860;--sh:0 4px 0 #1b1424,0 12px 28px #0006}
 *{box-sizing:border-box}
-body{margin:0;font:14px/1.5 'Noto Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+body{margin:0;font:14.5px/1.5 'Nunito',system-ui,sans-serif;color:var(--ink);height:100vh;display:flex;flex-direction:column;background:radial-gradient(var(--dot) 2px,transparent 2.6px) 0 0/28px 28px,var(--bg)}
 button,select,input,textarea{font:inherit;color:inherit}
-button,select{background:transparent;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:500;transition:background .15s,box-shadow .15s}
-button:hover,select:hover{background:color-mix(in srgb,var(--ac) 10%,transparent)}
-button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-button.on{background:var(--ac2);color:var(--ink);font-weight:600}
-button.pri{background:var(--ac);color:var(--pan);font-weight:600;padding:8px 18px}button.pri:hover{background:var(--ac);box-shadow:0 2px 10px color-mix(in srgb,var(--ac) 45%,transparent)}
-input,textarea,select{background:var(--pan)}
-input:not([type=color]):not([type=checkbox]),textarea{border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-input:not([type=color]):not([type=checkbox]):focus,textarea:focus{border-color:var(--ac)}
-textarea{width:100%;resize:vertical}
-label{display:block;margin:14px 0 5px;color:var(--mut);font-size:12.5px;font-weight:600}
-header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 20px 6px}
-header h1{font:700 18px 'Noto Sans';margin:0 12px 0 0;display:flex;align-items:center;gap:10px;letter-spacing:-.01em;white-space:nowrap}
-header h1::before{content:"";width:30px;height:30px;border-radius:9px;background:linear-gradient(var(--hl),var(--hl)) 8px 9px/14px 3px no-repeat,linear-gradient(var(--hl),var(--hl)) 8px 15px/9px 3px no-repeat,linear-gradient(var(--hl),var(--hl)) 8px 21px/12px 3px no-repeat,var(--ac)}
-#title{font:600 16px 'Noto Sans';min-width:180px;flex:1;max-width:360px;border-color:transparent!important;background:transparent;border-radius:10px}
-#title:hover{background:var(--srf)}#title:focus{background:var(--pan)}
-header>button:not(.pri),.menu>button:not(.pri){background:var(--srf)}
-header>button:hover,.menu>button:not(.pri):hover{background:var(--ac2)}
-.tb{display:flex;flex-wrap:wrap;gap:2px;align-items:center;margin:6px 20px 0;padding:6px 10px;background:var(--srf);border-radius:20px;position:relative;z-index:3}
-.tb .sep{width:1px;height:20px;background:var(--line);margin:0 6px}
-.tb button{min-width:34px;height:34px;padding:0 9px;border-radius:10px}.tb button:hover{background:var(--ac2)}
-.tb select{height:34px;border-radius:10px;padding:0 8px;background:transparent}.tb select:hover{background:var(--ac2)}
-.tb input[type=color]{padding:0;width:28px;height:28px;border:3px solid var(--pan);box-shadow:0 0 0 1px var(--line);border-radius:50%;background:none;cursor:pointer;margin:0 3px}
-main{flex:1;display:flex;min-height:0;gap:16px;padding:14px 20px 20px}
-#desk{flex:1;overflow:auto;padding:6px 10px 48px;text-align:center}
-#page{display:inline-block;text-align:left;color:#1f2430;background:#fff;box-shadow:0 1px 3px #1f243026,0 12px 40px #1f243026;border-radius:4px;padding:22mm 20mm;outline:0;font:16px/1.75 'Noto Sans',sans-serif;transform-origin:top center;overflow-wrap:anywhere}
-#page h1,#page h2,#page h3{line-height:1.3;letter-spacing:-.015em;font-weight:700}#page h1{font-size:2em}#page h3{margin:1.3em 0 .25em;color:#0b57d0}
-#page blockquote{margin:1em 0;padding:.3em 1.1em;border-left:4px solid #fbbf24;background:#fffbeb;border-radius:0 8px 8px 0}
-#page pre{background:#f1f4f9;padding:12px 14px;border-radius:10px;font-family:'Noto Sans Mono',monospace}
-#page img{max-width:100%;border-radius:6px}#page table{border-collapse:collapse}#page td,#page th{border:1px solid #cfd6e4;padding:6px 10px}
-#side{width:350px;background:var(--pan);border-radius:24px;box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden}
-#side nav{display:flex;gap:4px;padding:10px;background:var(--pan)}#side nav button{flex:1;padding:9px}
-.pane{padding:0 18px 18px;overflow:auto;flex:1}.hide{display:none!important}
-.sym{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}.sym button{min-width:36px;font-size:16px;padding:4px 8px;background:var(--srf);border-radius:10px;font-weight:400}
-.sym button:hover{background:var(--hl);color:#1f2430}
-#aiout{white-space:pre-wrap;background:var(--srf);border-radius:16px;padding:14px;margin-top:14px;min-height:90px;font-size:13.5px;line-height:1.65}
-dialog{border:0;border-radius:28px;background:var(--pan);color:var(--ink);width:min(680px,94vw);max-height:88vh;padding:28px;box-shadow:0 24px 80px #0005}
-dialog::backdrop{background:#0b1022a0;backdrop-filter:blur(4px)}dialog h3{font:700 22px 'Noto Sans';letter-spacing:-.01em}
-dialog button:not(.pri){background:var(--srf)}
-.row{display:flex;gap:8px}.row>*{flex:1}.menu{position:relative}
-.menu div{position:absolute;right:0;top:calc(100% + 8px);background:var(--pan);box-shadow:0 6px 30px #1f243033;border:1px solid var(--line);border-radius:16px;padding:6px;z-index:9;display:none;min-width:180px}
-.menu.open div{display:block}.menu div button{display:block;width:100%;text-align:left;border-radius:10px;background:transparent!important}.menu div button:hover{background:var(--ac2)!important}
-@media(max-width:820px){header{padding:8px 10px 4px}.tb{margin:4px 10px 0}main{padding:8px 10px}#side{position:fixed;inset:auto 8px 8px 8px;width:auto;height:50vh;z-index:5}#desk{padding:4px 0 56vh}}
-@media print{body>*:not(main),#side{display:none!important}body{display:block;background:#fff}main{padding:0;display:block}#desk{padding:0;overflow:visible}#page{box-shadow:none;zoom:1!important}}
+button{background:transparent;border:0;border-radius:99px;padding:7px 14px;cursor:pointer;font-weight:700;transition:transform .12s,background .15s}
+button:hover{background:var(--ac2)}button:active{transform:translateY(2px) scale(.97)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 45%,transparent);outline-offset:1px}
+button.on{background:var(--ac2);color:var(--ac);font-weight:800}
+button.pri{background:var(--ac);color:#fff;font-weight:800;padding:8px 18px;box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 62%,#000)}button.pri:hover{background:var(--ac);transform:translateY(-1px)}button.pri:active{box-shadow:none;transform:translateY(3px)}
+select,input:not([type=color]):not([type=checkbox]):not([type=range]),textarea{background:var(--pan);border:2px solid var(--line);border-radius:16px;padding:7px 12px}
+select{cursor:pointer;border-radius:99px}input:focus,textarea:focus{border-color:var(--ac)}input[type=range]{accent-color:var(--ac);width:100%}input[type=checkbox]{accent-color:var(--ac);width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+textarea{width:100%;resize:vertical}label{display:block;margin:14px 0 5px;color:var(--mut);font-size:13px;font-weight:800}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 22px 4px}
+header h1{font:900 21px 'Nunito';margin:0 12px 0 0;display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--ac)}
+header h1::before{content:"";width:36px;height:30px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle,#4b3b57 2px,transparent 2.6px) 9px 11px/1px 1px no-repeat,radial-gradient(circle,#4b3b57 2px,transparent 2.6px) 22px 11px/1px 1px no-repeat,radial-gradient(circle,#ffb3cc 3px,transparent 3.6px) 5px 16px/1px 1px no-repeat,radial-gradient(circle,#ffb3cc 3px,transparent 3.6px) 27px 16px/1px 1px no-repeat,var(--ac);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 62%,#000)}
+#title{font:800 16px 'Nunito';min-width:180px;flex:1;max-width:360px;border-color:transparent!important;background:transparent!important}#title:hover{background:var(--pan)!important}#title:focus{background:var(--pan)!important;border-color:var(--ac)!important}
+header>button:not(.pri),.menu>button:not(.pri){background:var(--pan);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}header>button:hover,.menu>button:not(.pri):hover{background:var(--ac2)}
+.tb{display:flex;flex-wrap:wrap;gap:2px;align-items:center;margin:8px 22px 0;padding:6px 10px;background:var(--pan);border:2px solid var(--line);box-shadow:var(--sh);border-radius:24px;position:relative;z-index:3}
+.tb .sep{width:2px;height:18px;background:var(--line);margin:0 6px;border-radius:2px}.tb button{min-width:34px;height:34px;padding:0 9px;border-radius:12px}
+.tb select{height:34px;border-color:transparent;background:transparent;padding:0 6px}.tb select:hover{background:var(--ac2)}
+.tb input[type=color]{padding:0;width:26px;height:26px;border:3px solid var(--pan);box-shadow:0 0 0 2px var(--line);border-radius:50%;background:none;cursor:pointer;margin:0 4px}
+main{flex:1;display:flex;min-height:0;gap:16px;padding:14px 22px 20px}
+#desk{flex:1;overflow:auto;padding:6px 10px 60px;text-align:center}
+#page{display:inline-block;text-align:left;color:#4b3b57;background-color:#fff;border:2px solid #f7dce6;box-shadow:0 5px 0 #f7dce6,0 18px 44px #ff7aa82e;border-radius:10px;outline:0;font:16px/1.75 'Nunito',sans-serif;transform-origin:top center;overflow-wrap:anywhere;background-origin:content-box}
+.paper-line{background-image:linear-gradient(#fbe3ec 1px,transparent 1px);background-size:100% calc(var(--lh,1.75)*1em);background-position:0 calc(var(--lh,1.75)*1em - 1px)}
+.paper-grid{background-image:linear-gradient(#fbe9ef 1px,transparent 1px),linear-gradient(90deg,#fbe9ef 1px,transparent 1px);background-size:6mm 6mm}
+#page h1,#page h2,#page h3{line-height:1.3;font-weight:800}#page h1{font-size:2em}#page h3{margin:1.3em 0 .25em;color:#e0568a}
+#page blockquote{margin:1em 0;padding:.3em 1.1em;border-left:5px solid #ffc94d;background:#fff8e1;border-radius:0 14px 14px 0}
+#page pre{background:#fff0f4;padding:12px 14px;border-radius:14px;font-family:'Noto Sans Mono',monospace}
+#page img{max-width:100%;border-radius:10px}#page table{border-collapse:collapse}#page td,#page th{border:2px solid #f3d3df;padding:6px 10px}
+#side{width:350px;background:var(--pan);border:2px solid var(--line);border-radius:28px;box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden}
+#side nav{display:flex;gap:4px;padding:10px}#side nav button{flex:1;padding:8px 2px;font-size:13px}
+.pane{padding:0 18px 18px;overflow:auto;flex:1}.hide{display:none!important}#p-snd.hide{display:block!important;position:absolute;left:-9999px;width:320px}
+.sym{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}.sym button{min-width:36px;font-size:15px;padding:5px 10px;background:var(--srf);border-radius:12px}.sym button:hover{background:var(--hl);color:#4b3b57}.sym button.on{background:var(--ac);color:#fff}
+#aiout{white-space:pre-wrap;background:var(--srf);border-radius:18px;padding:14px;margin-top:14px;min-height:90px;font-size:14px;line-height:1.65}
+#ytbox{border-radius:18px;overflow:hidden;margin-top:10px;border:2px solid var(--line);background:#000}#ytbox iframe{display:block}
+#stat{position:fixed;left:34px;bottom:18px;background:var(--pan);border:2px solid var(--line);border-radius:99px;padding:3px 14px;font-size:12px;font-weight:700;color:var(--mut);z-index:4}
+dialog{border:3px solid var(--line);border-radius:30px;background:var(--pan);color:var(--ink);width:min(760px,95vw);max-height:90vh;padding:26px;box-shadow:0 30px 90px #4b3b5755}
+dialog::backdrop{background:#4b3b5766;backdrop-filter:blur(4px)}dialog h3{font:900 22px 'Nunito';margin:0 0 14px}
+dialog button:not(.pri):not(.on){background:var(--srf)}
+.sg{display:grid;grid-template-columns:150px 1fr;gap:22px;min-height:360px}.stabs{display:flex;flex-direction:column;gap:4px}.stabs button{text-align:left;background:transparent!important}.stabs button.on{background:var(--ac2)!important}
+.sp label:first-child{margin-top:0}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>button.pri{flex:none}.menu{position:relative}
+.menu div{position:absolute;right:0;top:calc(100% + 8px);background:var(--pan);box-shadow:0 10px 30px #ff7aa833;border:2px solid var(--line);border-radius:20px;padding:6px;z-index:9;display:none;min-width:180px}
+.menu.open div{display:block}.menu div button{display:block;width:100%;text-align:left;background:transparent!important}.menu div button:hover{background:var(--ac2)!important}
+@media(max-width:820px){header{padding:8px 10px 2px}.tb{margin:6px 10px 0}main{padding:8px 10px}#side{position:fixed;inset:auto 8px 8px 8px;width:auto;height:50vh;z-index:5}#desk{padding:4px 0 56vh}.sg{grid-template-columns:1fr;gap:10px}.stabs{flex-direction:row;overflow:auto}#stat{display:none}}
+@media print{body>*:not(main),#side{display:none!important}body{display:block;background:#fff}main{padding:0;display:block}#desk{padding:0;overflow:visible}#page{box-shadow:none;border:0;zoom:1!important}}
 </style>
 </head>
 <body>
 <header>
  <h1>Sổ Tay Prompt</h1>
  <input id="title" value="Tài liệu không tên" aria-label="Tên tài liệu">
- <button id="bNew">+ Mới</button>
+ <button id="bNew">✨ Mới</button>
  <button id="bWiz" title="Bật/tắt bộ câu hỏi khi tạo tài liệu mới">Hỏi đáp: Bật</button>
  <span style="flex:1"></span>
- <div class="menu" id="mExp"><button class="pri">Xuất file ▾</button><div>
+ <div class="menu" id="mExp"><button class="pri">📤 Xuất file ▾</button><div>
   <button data-x="pdf">PDF (.pdf)</button><button data-x="docx">Word (.docx)</button><button data-x="md">Markdown (.md)</button><button data-x="txt">Văn bản (.txt)</button><button data-x="html">HTML (.html)</button></div></div>
- <div class="menu" id="mCl"><button>Lưu đám mây ▾</button><div>
+ <div class="menu" id="mCl"><button>☁️ Lưu đám mây ▾</button><div>
   <button data-c="gd">Google Drive</button><button data-c="od">OneDrive</button></div></div>
- <button id="bShare">Chia sẻ</button><button id="bPrint">In</button><button id="bSet">Cài đặt</button>
+ <button id="bShare">💌 Chia sẻ</button><button id="bPrint">🖨️ In</button><button id="bSet">⚙️ Cài đặt</button>
 </header>
 <div class="tb" id="tb">
  <button data-k="undo" title="Hoàn tác">↶</button><button data-k="redo" title="Làm lại">↷</button><i class="sep"></i>
@@ -81,7 +81,7 @@ dialog button:not(.pri){background:var(--srf)}
  <button data-k="subscript">x₂</button><button data-k="superscript">x²</button>
  <input type="color" id="fc" value="#111111" title="Màu chữ"><input type="color" id="bc" value="#fff176" title="Màu nền chữ"><i class="sep"></i>
  <button data-k="justifyLeft">⇤</button><button data-k="justifyCenter">↔</button><button data-k="justifyRight">⇥</button><button data-k="justifyFull">☰</button>
- <button data-k="insertUnorderedList">• List</button><button data-k="insertOrderedList">1. List</button><i class="sep"></i>
+ <button data-k="insertUnorderedList">• List</button><button data-k="insertOrderedList">1. List</button><button data-k="outdent" title="Giảm thụt lề">⇠</button><button data-k="indent" title="Tăng thụt lề">⇢</button><button data-k="insertHorizontalRule" title="Đường kẻ ngang">―</button><i class="sep"></i>
  <button id="bImg">Ảnh</button><button id="bTbl">Bảng</button><button id="bLnk">Link</button><button data-k="removeFormat">Xóa định dạng</button><i class="sep"></i>
  <select id="psz" title="Khổ giấy"><option>A4</option><option>A3</option><option>A5</option><option>Letter</option></select>
  <select id="por" title="Hướng giấy"><option value="p">Dọc</option><option value="l">Ngang</option></select>
@@ -90,7 +90,7 @@ dialog button:not(.pri){background:var(--srf)}
 <main>
  <div id="desk"><div id="page" contenteditable="true" spellcheck="true"></div></div>
  <aside id="side">
-  <nav><button data-p="ai" class="on">AI gợi ý</button><button data-p="sym">Ký tự</button></nav>
+  <nav><button data-p="ai" class="on">🤖 AI</button><button data-p="sym">🔣 Ký tự</button><button data-p="snd">🎧 Âm thanh</button></nav>
   <div class="pane" id="p-ai">
    <label>Yêu cầu nhanh</label>
    <div class="sym">
@@ -106,45 +106,65 @@ dialog button:not(.pri){background:var(--srf)}
    <div class="row" style="margin-top:8px"><button id="aiIns">Chèn vào trang</button><button id="aiRep">Thay phần chọn</button></div>
   </div>
   <div class="pane hide" id="p-sym"></div>
+  <div class="pane hide" id="p-snd">
+   <label>🎵 Nhạc nền từ YouTube (dán link là tự phát)</label>
+   <div class="row"><input id="ytu" placeholder="https://youtube.com/watch?v=..."><button class="pri" id="ytGo">Phát</button></div>
+   <div id="ytbox" class="hide"><div id="ytp"></div></div>
+   <div class="row" style="margin-top:8px"><button id="ytPP">⏯ Phát/Tạm dừng</button><button id="ytLp" class="on">🔁 Lặp</button></div>
+   <label>Âm lượng nhạc</label><input type="range" id="yvol" min="0" max="1" step=".05" value=".6">
+   <label>Âm thanh nền giúp tập trung</label><div class="sym" id="ambs"></div>
+   <label>Âm lượng nền</label><input type="range" id="avol" min="0" max="1" step=".05" value=".35">
+   <label>Âm thanh khi gõ phím</label><select id="tsnd" style="width:100%"><option value="off">Tắt</option><option value="mech">Phím cơ</option><option value="soft">Nhẹ nhàng</option><option value="type">Máy chữ</option></select>
+   <label>Âm lượng tiếng gõ</label><input type="range" id="tvol" min="0" max="1" step=".05">
+   <label>Đọc to văn bản (bôi đen để đọc riêng đoạn)</label><div class="row"><button class="pri" id="ttsGo">Đọc</button><button id="ttsStop">Dừng</button></div>
+   <label>Nhập bằng giọng nói</label><button id="micGo" style="width:100%">Bắt đầu ghi âm giọng nói</button>
+  </div>
  </aside>
 </main>
 
 <dialog id="dWiz"><h3 style="margin-top:0">Soạn prompt: trả lời nhanh để tạo khung tài liệu</h3><div id="wizBody"></div>
  <div class="row" style="margin-top:14px"><button id="wizSkip">Bỏ qua, trang trắng</button><button class="pri" id="wizGo">Tạo prompt</button></div></dialog>
 
-<dialog id="dSet"><h3 style="margin-top:0">Cài đặt</h3>
- <b>Nhà cung cấp AI</b>
- <label>Mẫu có sẵn</label><select id="prov"><option value="">Tùy chỉnh</option><option>OpenAI</option><option>OpenRouter</option><option>Gemini</option><option>Groq</option><option>Anthropic</option></select>
- <label>Loại API</label><select id="ptype"><option value="oa">Tương thích OpenAI (/chat/completions)</option><option value="an">Anthropic (/messages)</option></select>
- <label>Địa chỉ (Base URL)</label><input id="aurl" style="width:100%" placeholder="https://api.openai.com/v1">
- <div class="row"><div><label>Model</label><input id="amod" style="width:100%"></div><div><label>Giới hạn token</label><input id="atok" type="number" style="width:100%"></div><div><label>Temperature</label><input id="atmp" type="number" step=".1" style="width:100%"></div></div>
- <label>API key (chỉ lưu trong trình duyệt của bạn)</label><input id="akey" type="password" style="width:100%">
- <label>System prompt mặc định</label><textarea id="asys" rows="2"></textarea>
- <hr style="border-color:var(--line);margin:16px 0"><b>Bộ câu hỏi khi tạo tài liệu mới</b>
- <label><input type="checkbox" id="wizOn" style="width:auto"> Bật sẵn hỏi đáp khi bấm “Mới”</label>
- <label>Mỗi dòng một câu hỏi (thêm, sửa, xóa tùy ý)</label><textarea id="qs" rows="8"></textarea>
- <hr style="border-color:var(--line);margin:16px 0"><b>Lưu đám mây (OAuth Client ID)</b>
- <label>Google Client ID (Web, bật Drive API, thêm URL trang này vào Authorized redirect URIs)</label><input id="gid" style="width:100%">
- <label>Microsoft Application (client) ID (nền tảng SPA, quyền Files.ReadWrite)</label><input id="mid" style="width:100%">
- <div class="row" style="margin-top:16px"><button id="setX">Đóng</button><button class="pri" id="setS">Lưu cài đặt</button></div></dialog>
-<input type="file" id="fImg" accept="image/*" class="hide">
+<dialog id="dSet"><h3>Cài đặt</h3><div class="sg">
+ <div class="stabs"><button data-st="ui" class="on">Giao diện</button><button data-st="ed">Soạn thảo</button><button data-st="ai">AI</button><button data-st="qa">Bộ câu hỏi</button><button data-st="so">Giọng nói</button><button data-st="cl">Đám mây</button></div>
+ <div>
+ <div class="sp" id="st-ui"><label>Chủ đề</label><select id="thm"><option value="auto">Theo hệ thống</option><option value="light">Sáng</option><option value="dark">Tối</option></select>
+  <label>Màu chủ đạo</label><input type="color" id="acc" style="width:60px;height:34px;padding:0;border:0;background:none">
+  <label>Kiểu giấy</label><select id="pap"><option value="plain">Trơn</option><option value="line">Kẻ dòng</option><option value="grid">Kẻ ô</option></select></div>
+ <div class="sp hide" id="st-ed"><div class="row"><div><label>Phông mặc định</label><select id="dfam" style="width:100%"></select></div><div><label>Cỡ chữ (px)</label><input id="dsz" type="number" min="8" max="72" style="width:100%"></div></div>
+  <div class="row"><div><label>Giãn dòng</label><input id="dlh" type="number" step=".05" min="1" max="3" style="width:100%"></div><div><label>Lề giấy (mm)</label><input id="dmg" type="number" min="5" max="50" style="width:100%"></div></div>
+  <label><input type="checkbox" id="asv">Tự động lưu nháp</label><label><input type="checkbox" id="spc">Kiểm tra chính tả</label>
+  <p style="color:var(--mut);font-size:12.5px">Đổi phông khi chưa bôi đen sẽ áp dụng cho cả tài liệu, nên xuống dòng không bị đổi phông.</p></div>
+ <div class="sp hide" id="st-ai"><label>Mẫu có sẵn</label><select id="prov" style="width:100%"><option value="">Tùy chỉnh</option><option>OpenAI</option><option>OpenRouter</option><option>Gemini</option><option>Groq</option><option>Anthropic</option></select>
+  <label>Loại API</label><select id="ptype" style="width:100%"><option value="oa">Tương thích OpenAI (/chat/completions)</option><option value="an">Anthropic (/messages)</option></select>
+  <label>Địa chỉ (Base URL)</label><input id="aurl" style="width:100%" placeholder="https://api.openai.com/v1">
+  <div class="row"><div><label>Model</label><input id="amod" style="width:100%"></div><div><label>Giới hạn token</label><input id="atok" type="number" style="width:100%"></div><div><label>Temperature</label><input id="atmp" type="number" step=".1" style="width:100%"></div></div>
+  <label>API key (chỉ lưu trong trình duyệt)</label><input id="akey" type="password" style="width:100%"><label>System prompt</label><textarea id="asys" rows="2"></textarea></div>
+ <div class="sp hide" id="st-qa"><label><input type="checkbox" id="wizOn">Bật sẵn bộ câu hỏi khi bấm “Mới”</label><label>Mỗi dòng một câu hỏi</label><textarea id="qs" rows="10"></textarea></div>
+ <div class="sp hide" id="st-so"><label>Ngôn ngữ đọc và nhận giọng nói</label><select id="slang" style="width:100%"><option value="vi-VN">Tiếng Việt</option><option value="en-US">English (US)</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="zh-CN">中文</option><option value="fr-FR">Français</option></select>
+  <label>Tốc độ đọc</label><input type="range" id="srate" min=".5" max="2" step=".1"></div>
+ <div class="sp hide" id="st-cl"><label>Google Client ID (bật Drive API, thêm URL trang này vào redirect URI)</label><input id="gid" style="width:100%"><label>Microsoft Application (client) ID (nền tảng SPA, quyền Files.ReadWrite)</label><input id="mid" style="width:100%"></div>
+ </div></div>
+ <div class="row" style="margin-top:18px"><button id="setX">Đóng</button><button class="pri" id="setS">Lưu cài đặt</button></div></dialog>
+<div id="stat"></div><input type="file" id="fImg" accept="image/*" class="hide">
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pg=$('#page');
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const DEFQ=["Dự án / chủ đề là gì?","Mục tiêu cuối cùng bạn muốn đạt được?","Đối tượng sử dụng hoặc người đọc?","AI nên đóng vai gì?","Bối cảnh và dữ liệu liên quan?","Định dạng đầu ra mong muốn?","Giọng văn, phong cách?","Ràng buộc và điều cần tránh?","Ví dụ mẫu (nếu có)?"];
 const PRESETS={OpenAI:['oa','https://api.openai.com/v1','gpt-4o-mini'],OpenRouter:['oa','https://openrouter.ai/api/v1','openai/gpt-4o-mini'],Gemini:['oa','https://generativelanguage.googleapis.com/v1beta/openai','gemini-2.0-flash'],Groq:['oa','https://api.groq.com/openai/v1','llama-3.3-70b-versatile'],Anthropic:['an','https://api.anthropic.com/v1','claude-sonnet-4-5']};
-let cfg=Object.assign({type:'oa',url:'',model:'',tok:1500,tmp:.7,key:'',sys:'Bạn là trợ lý soạn thảo prompt và tài liệu. Trả lời bằng tiếng Việt, rõ ràng, súc tích.',wiz:true,qs:DEFQ,gid:'',mid:''},LS('nb_cfg')||{});
-const saveCfg=()=>LS('nb_cfg',cfg);
+let cfg=Object.assign({type:'oa',url:'',model:'',tok:1500,tmp:.7,key:'',sys:'Bạn là trợ lý soạn thảo prompt và tài liệu. Trả lời bằng tiếng Việt, rõ ràng, súc tích.',wiz:true,qs:DEFQ,gid:'',mid:'',thm:'auto',acc:'#ff7aa8',pap:'plain',dfam:'Nunito',dsz:16,dlh:1.75,mg:20,asv:true,spc:true,tsnd:'off',vol:.5,rate:1,lang:'vi-VN'},LS('nb_cfg2')||{});
+const saveCfg=()=>LS('nb_cfg2',cfg);
 function toast(m){const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;z-index:99';document.body.append(t);setTimeout(()=>t.remove(),2600)}
 /* editor */
 const cmd=(c,v)=>{pg.focus();document.execCommand(c,false,v)};
 $$('#tb [data-k]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>cmd(b.dataset.k)});
-const FONTS=['Noto Sans','Noto Serif','Noto Sans Mono','Be Vietnam Pro','Lora','Merriweather','Playfair Display','Caveat','Times New Roman','Arial'];
+const FONTS=['Nunito','Quicksand','Baloo 2','Mali','Itim','Patrick Hand','Pacifico','Dancing Script','Lobster','Lexend','Montserrat','Be Vietnam Pro','Noto Sans','Noto Serif','Roboto Slab','Lora','Merriweather','Playfair Display','Caveat','Noto Sans Mono','Times New Roman','Arial'];
 $('#fam').innerHTML=FONTS.map(f=>`<option style="font-family:'${f}'">${f}</option>`).join('');
-$('#fam').onchange=e=>cmd('fontName',e.target.value);
+const hasSel=()=>{const x=getSelection();return x.rangeCount&&!x.isCollapsed&&pg.contains(x.anchorNode)};
+$('#fam').onchange=e=>{const v=e.target.value;if(hasSel())cmd('fontName',v);else{pg.style.fontFamily=`'${v}',sans-serif`;sv();toast('Đã đổi phông cho cả tài liệu. Bôi đen nếu muốn đổi riêng một đoạn.')}};
 $('#fsz').innerHTML=[10,12,14,16,18,20,24,28,32,40,48,64].map(n=>`<option ${n==16?'selected':''}>${n}</option>`).join('');
-$('#fsz').onchange=e=>{cmd('fontSize',7);$$('#page font[size="7"]').forEach(f=>{f.removeAttribute('size');f.style.fontSize=e.target.value+'px'})};
+$('#fsz').onchange=e=>{const v=e.target.value;if(hasSel()){cmd('fontSize',7);$$('#page font[size="7"]').forEach(f=>{f.removeAttribute('size');f.style.fontSize=v+'px'})}else{pg.style.fontSize=v+'px';sv()}};
 $('#blk').onchange=e=>cmd('formatBlock',e.target.value);
 $('#fc').oninput=e=>cmd('foreColor',e.target.value);$('#bc').oninput=e=>cmd('hiliteColor',e.target.value);
 $('#bImg').onclick=()=>$('#fImg').click();
@@ -157,16 +177,16 @@ function layout(){const [w,h]=SZ[$('#psz').value],l=$('#por').value=='l';pg.styl
 ['#psz','#por','#zm'].forEach(s=>$(s).onchange=layout);
 const L=LS('nb_lay');if(L){$('#psz').value=L[0];$('#por').value=L[1]}layout();
 /* autosave */
-const doc0=LS('nb_doc');if(doc0){pg.innerHTML=doc0.h;$('#title').value=doc0.t}else pg.innerHTML='<h1>Chào mừng đến Sổ Tay Prompt</h1><p>Bấm <b>+ Mới</b> để trả lời bộ câu hỏi và tạo khung prompt, hoặc cứ gõ tại đây.</p>';
-let tm;const sv=()=>{clearTimeout(tm);tm=setTimeout(()=>LS('nb_doc',{h:pg.innerHTML,t:$('#title').value}),400)};
-pg.oninput=sv;$('#title').oninput=sv;
+const doc0=LS('nb_doc');if(doc0){pg.innerHTML=doc0.h;$('#title').value=doc0.t;if(doc0.f)pg.style.fontFamily=doc0.f;if(doc0.z)pg.style.fontSize=doc0.z}else pg.innerHTML='<h1>Chào mừng đến Sổ Tay Prompt</h1><p>Bấm <b>+ Mới</b> để trả lời bộ câu hỏi và tạo khung prompt, hoặc cứ gõ tại đây.</p>';
+let tm;const sv=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(cfg.asv!==false)LS('nb_doc',{h:pg.innerHTML,t:$('#title').value,f:pg.style.fontFamily,z:pg.style.fontSize})},400)};
+pg.oninput=()=>{sv();stat()};$('#title').oninput=sv;
 /* symbols */
 const SYM={'Toán':'± ∓ × ÷ ≠ ≈ ≡ ≤ ≥ ∞ √ ∛ ∑ ∏ ∫ ∬ ∮ ∂ ∇ ∆ ∈ ∉ ⊂ ⊃ ∪ ∩ ∅ ∀ ∃ ∴ ∵ → ⇒ ⇔ ↔ ¼ ½ ¾ ⁿ ² ³ ₀ ₁ ₂ ₃ ‰ ° ′ ″ ∠ ⊥ ∥ ∝ ℝ ℕ ℤ ℚ ℂ','Hy Lạp':'α β γ δ ε ζ η θ ι κ λ μ ν ξ π ρ σ τ υ φ χ ψ ω Γ Δ Θ Λ Ξ Π Σ Φ Ψ Ω','Vật lí':'ℏ ħ Å Ω µ ° ℃ ℉ ⃗ → ⟶ ⇌ ∝ ≪ ≫ ⊗ ⊕ ⊙ ⟨ ⟩ ⎯ ⌀ ⚛ ☢ ⚡ ℓ','Hóa/Khác':'⇄ ↑ ↓ ⁺ ⁻ ₄ ₅ ₆ © ® ™ § ¶ † ‡ • ★ ☆ ✓ ✗ € £ ¥ ₫ « » “ ” ‘ ’ … –'};
 $('#p-sym').innerHTML=Object.entries(SYM).map(([k,v])=>`<label>${k}</label><div class="sym">${v.split(' ').map(c=>`<button>${c}</button>`).join('')}</div>`).join('');
 $('#p-sym').onmousedown=e=>e.preventDefault();$('#p-sym').onclick=e=>{if(e.target.tagName=='BUTTON')cmd('insertText',e.target.textContent)};
-$$('#side nav button').forEach(b=>b.onclick=()=>{$$('#side nav button').forEach(x=>x.classList.toggle('on',x==b));$('#p-ai').classList.toggle('hide',b.dataset.p!='ai');$('#p-sym').classList.toggle('hide',b.dataset.p!='sym')});
+$$('#side nav button').forEach(b=>b.onclick=()=>{$$('#side nav button').forEach(x=>x.classList.toggle('on',x==b));$$('.pane').forEach(p=>p.classList.toggle('hide',p.id!='p-'+b.dataset.p))});
 /* wizard */
-function wizUI(){$('#bWiz').textContent='Hỏi đáp: '+(cfg.wiz?'Bật':'Tắt');$('#bWiz').classList.toggle('on',cfg.wiz)}wizUI();
+function wizUI(){$('#bWiz').textContent='💭 Hỏi đáp: '+(cfg.wiz?'Bật':'Tắt');$('#bWiz').classList.toggle('on',cfg.wiz)}wizUI();
 $('#bWiz').onclick=()=>{cfg.wiz=!cfg.wiz;saveCfg();wizUI()};
 $('#bNew').onclick=()=>{if(cfg.wiz){$('#wizBody').innerHTML=cfg.qs.map((q,i)=>`<label>${i+1}. ${q}</label><textarea rows="2" data-q="${q.replace(/"/g,'&quot;')}"></textarea>`).join('');$('#dWiz').showModal()}else blank()};
 function blank(){if(!confirm('Tạo tài liệu mới? Nội dung hiện tại sẽ bị xóa.'))return;pg.innerHTML='<p><br></p>';$('#title').value='Tài liệu không tên';sv()}
@@ -177,14 +197,14 @@ $('#wizGo').onclick=()=>{const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&
  const p=a[0];if(p)$('#title').value=p.value.slice(0,50);$('#dWiz').close();sv()};
 /* export */
 const FN=()=>($('#title').value.trim()||'tai-lieu').replace(/[\\/:*?"<>|]/g,'-');
-const full=()=>`<html><head><meta charset="utf-8"><title>${FN()}</title></head><body style="font-family:'${$('#fam').value}',sans-serif">${pg.innerHTML}</body></html>`;
+const full=()=>`<html><head><meta charset="utf-8"><title>${FN()}</title></head><body style="font-family:${getComputedStyle(pg).fontFamily};font-size:${getComputedStyle(pg).fontSize}">${pg.innerHTML}</body></html>`;
 async function blobOf(x){
  if(x=='txt')return new Blob([pg.innerText],{type:'text/plain'});
  if(x=='md'){const t=new TurndownService({headingStyle:'atx'});return new Blob([t.turndown(pg.innerHTML)],{type:'text/markdown'})}
  if(x=='html')return new Blob([full()],{type:'text/html'});
  if(x=='docx')return htmlDocx.asBlob(full(),{orientation:$('#por').value=='l'?'landscape':'portrait'});
  const [w,h]=SZ[$('#psz').value],l=$('#por').value=='l',c=pg.cloneNode(true);c.removeAttribute('contenteditable');
- c.style.cssText=`width:${(l?h:w)-30}mm;padding:0;zoom:1;box-shadow:none;background:#fff;color:#111;font:16px/1.75 'Noto Sans',sans-serif`;
+ c.style.cssText=`width:${(l?h:w)-30}mm;padding:0;zoom:1;box-shadow:none;background:#fff;color:#111;font-family:${getComputedStyle(pg).fontFamily};font-size:${getComputedStyle(pg).fontSize};line-height:${getComputedStyle(pg).lineHeight}`;
  const f=$('#psz').value=='Letter'?'letter':$('#psz').value.toLowerCase();
  return html2pdf().set({margin:15,html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:f,orientation:l?'landscape':'portrait'},pagebreak:{mode:['css','legacy']}}).from(c).outputPdf('blob')}
 function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
@@ -211,10 +231,12 @@ async function cloud(p){
   if(!r.ok)throw new Error(await r.text());toast('Đã lưu lên '+(p=='gd'?'Google Drive':'OneDrive'))}catch(e){toast('Lỗi: '+String(e.message).slice(0,120))}}
 $$('[data-c]').forEach(b=>b.onclick=()=>cloud(b.dataset.c));
 /* settings */
-const fill=()=>{$('#ptype').value=cfg.type;$('#aurl').value=cfg.url;$('#amod').value=cfg.model;$('#atok').value=cfg.tok;$('#atmp').value=cfg.tmp;$('#akey').value=cfg.key;$('#asys').value=cfg.sys;$('#wizOn').checked=cfg.wiz;$('#qs').value=cfg.qs.join('\n');$('#gid').value=cfg.gid;$('#mid').value=cfg.mid};
+const FLD=[['ptype','type'],['aurl','url'],['amod','model'],['atok','tok',1],['atmp','tmp',1],['akey','key'],['asys','sys'],['gid','gid'],['mid','mid'],['thm','thm'],['acc','acc'],['pap','pap'],['dfam','dfam'],['dsz','dsz',1],['dlh','dlh',1],['dmg','mg',1],['slang','lang'],['srate','rate',1]],CHK=[['wizOn','wiz'],['asv','asv'],['spc','spc']];
+const fill=()=>{FLD.forEach(([i,k])=>$('#'+i).value=cfg[k]);CHK.forEach(([i,k])=>$('#'+i).checked=!!cfg[k]);$('#qs').value=cfg.qs.join('\n')};
 $('#bSet').onclick=()=>{fill();$('#dSet').showModal()};$('#setX').onclick=()=>$('#dSet').close();
 $('#prov').onchange=e=>{const p=PRESETS[e.target.value];if(p){$('#ptype').value=p[0];$('#aurl').value=p[1];$('#amod').value=p[2]}};
-$('#setS').onclick=()=>{cfg=Object.assign(cfg,{type:$('#ptype').value,url:$('#aurl').value.trim().replace(/\/$/,''),model:$('#amod').value.trim(),tok:+$('#atok').value||1500,tmp:+$('#atmp').value,key:$('#akey').value.trim(),sys:$('#asys').value,wiz:$('#wizOn').checked,qs:$('#qs').value.split('\n').map(s=>s.trim()).filter(Boolean),gid:$('#gid').value.trim(),mid:$('#mid').value.trim()});saveCfg();wizUI();$('#dSet').close();toast('Đã lưu cài đặt')};
+$$('[data-st]').forEach(b=>b.onclick=()=>{$$('[data-st]').forEach(x=>x.classList.toggle('on',x==b));$$('.sp').forEach(p=>p.classList.toggle('hide',p.id!='st-'+b.dataset.st))});
+$('#setS').onclick=()=>{FLD.forEach(([i,k,n])=>{const v=$('#'+i).value;cfg[k]=n?(isNaN(parseFloat(v))?cfg[k]:parseFloat(v)):v.trim()});cfg.url=cfg.url.replace(/\/$/,'');CHK.forEach(([i,k])=>cfg[k]=$('#'+i).checked);cfg.qs=$('#qs').value.split('\n').map(x=>x.trim()).filter(Boolean);saveCfg();wizUI();applyCfg(true);$('#dSet').close();toast('Đã lưu cài đặt')};
 /* AI */
 let aiText='',selRange=null;document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&pg.contains(s.anchorNode)&&!s.isCollapsed)selRange=s.getRangeAt(0).cloneRange()});
 async function ask(msg){
@@ -228,6 +250,55 @@ $$('[data-a]').forEach(b=>b.onclick=()=>runAI(b.dataset.a));
 $('#aiGo').onclick=()=>$('#aiq').value.trim()?runAI($('#aiq').value):toast('Hãy nhập yêu cầu hoặc chọn nút nhanh.');
 $('#aiIns').onclick=()=>{if(!aiText)return;pg.focus();document.execCommand('insertText',false,'\n'+aiText);sv()};
 $('#aiRep').onclick=()=>{if(!aiText||!selRange)return toast('Hãy bôi đen đoạn cần thay.');const s=getSelection();s.removeAllRanges();s.addRange(selRange);cmd('insertText',aiText);sv()};
+
+/* áp dụng cài đặt, đồng bộ phông, âm thanh */
+document.execCommand('defaultParagraphSeparator',false,'p');
+$('#dfam').innerHTML=FONTS.map(f=>`<option>${f}</option>`).join('');
+const dm=matchMedia('(prefers-color-scheme:dark)');
+function applyCfg(force){const r=document.documentElement;r.classList.toggle('dk',cfg.thm=='dark'||(cfg.thm=='auto'&&dm.matches));r.style.setProperty('--ac',cfg.acc);
+ pg.className='paper-'+cfg.pap;pg.style.padding=cfg.mg+'mm';pg.style.lineHeight=cfg.dlh;pg.style.setProperty('--lh',cfg.dlh);pg.spellcheck=cfg.spc;
+ if(force||!pg.style.fontFamily){pg.style.fontFamily=`'${cfg.dfam}',sans-serif`;pg.style.fontSize=cfg.dsz+'px'}stat()}
+dm.onchange=()=>applyCfg();
+function stat(){const t=pg.innerText.trim();$('#stat').textContent=(t?t.split(/\s+/).length:0)+' từ · '+t.length+' ký tự'}
+document.addEventListener('selectionchange',()=>{const x=getSelection();if(!x.anchorNode||!pg.contains(x.anchorNode))return;const el=x.anchorNode.nodeType==3?x.anchorNode.parentElement:x.anchorNode,cs=getComputedStyle(el),f=cs.fontFamily.split(',')[0].replace(/['"]/g,'').trim(),z=Math.round(parseFloat(cs.fontSize));
+ if([...$('#fam').options].some(o=>o.value==f))$('#fam').value=f;if(![...$('#fsz').options].some(o=>o.value==z))$('#fsz').add(new Option(z,z));$('#fsz').value=z});
+let AC,MG,AG,live={};
+const ctx=()=>{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.connect(AC.destination)}MG.gain.value=cfg.vol;if(AC.state=='suspended')AC.resume();return AC};
+const TS={mech:['square',1400,.035],soft:['sine',520,.07],type:['sawtooth',260,.05]};
+pg.addEventListener('keydown',e=>{const t=TS[cfg.tsnd];if(!t||e.ctrlKey||e.metaKey||(e.key.length>1&&e.key!='Enter'&&e.key!='Backspace'))return;const a=ctx(),o=a.createOscillator(),g=a.createGain(),k=e.key=='Enter'?.6:1;o.type=t[0];o.frequency.value=t[1]*k*(.95+Math.random()*.1);g.gain.setValueAtTime(.4,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t[2]);o.connect(g);g.connect(MG);o.start();o.stop(a.currentTime+t[2]+.01)});
+$('#tsnd').value=cfg.tsnd;$('#tvol').value=cfg.vol;$('#tsnd').onchange=e=>{cfg.tsnd=e.target.value;saveCfg()};$('#tvol').oninput=e=>{cfg.vol=+e.target.value;saveCfg();if(MG)MG.gain.value=cfg.vol};
+const AMB={rain:'Mưa',wind:'Gió',sea:'Sóng biển',white:'Ồn trắng',brown:'Ồn nâu'};
+$('#ambs').innerHTML=Object.entries(AMB).map(([k,v])=>`<button data-amb="${k}">${v}</button>`).join('');
+function noise(a,brown){const n=a.sampleRate*3,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;if(brown){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w}const s=a.createBufferSource();s.buffer=b;s.loop=true;return s}
+$$('[data-amb]').forEach(btn=>btn.onclick=()=>{const k=btn.dataset.amb,a=ctx();
+ if(live[k]){live[k].forEach(n=>{try{n.stop()}catch(e){}});delete live[k];btn.classList.remove('on');return}
+ if(!AG){AG=a.createGain();AG.connect(a.destination);AG.gain.value=+$('#avol').value}
+ const s=noise(a,k=='wind'||k=='sea'||k=='brown'),f=a.createBiquadFilter(),nodes=[s];let out=f;
+ if(k=='rain'){f.type='bandpass';f.frequency.value=2200;f.Q.value=.6}else if(k=='wind'){f.type='lowpass';f.frequency.value=500}else if(k=='sea'){f.type='lowpass';f.frequency.value=700}else f.type='allpass';
+ s.connect(f);
+ if(k=='wind'||k=='sea'){const g=a.createGain(),lfo=a.createOscillator(),lg=a.createGain();g.gain.value=.6;lfo.frequency.value=k=='sea'?.12:.2;lg.gain.value=.4;lfo.connect(lg);lg.connect(g.gain);lfo.start();f.connect(g);out=g;nodes.push(lfo)}
+ out.connect(AG);s.start();live[k]=nodes;btn.classList.add('on')});
+$('#avol').oninput=e=>{if(AG)AG.gain.value=+e.target.value};
+$('#ttsGo').onclick=()=>{if(!window.speechSynthesis)return toast('Trình duyệt không hỗ trợ đọc to.');const t=getSelection().toString().trim()||pg.innerText;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=cfg.lang;u.rate=cfg.rate;speechSynthesis.speak(u)};
+$('#ttsStop').onclick=()=>window.speechSynthesis&&speechSynthesis.cancel();
+let rec;$('#micGo').onclick=function(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast('Hãy dùng Chrome hoặc Edge để nhập bằng giọng nói.');if(rec){rec.stop();return}
+ rec=new R();rec.lang=cfg.lang;rec.continuous=true;rec.onresult=e=>{const t=e.results[e.results.length-1][0].transcript;pg.focus();document.execCommand('insertText',false,t+' ');sv();stat()};
+ rec.onend=()=>{rec=null;this.classList.remove('on');this.textContent='Bắt đầu ghi âm giọng nói'};this.classList.add('on');this.textContent='Đang nghe... bấm để dừng';rec.start()};
+applyCfg();
+
+/* nhạc nền YouTube */
+let ytp,ytL=null,ytLoop=true;
+const ytId=u=>(u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/)||[])[1],ytList=u=>(u.match(/[?&]list=([\w-]+)/)||[])[1];
+function loadYT(cb){if(window.YT&&YT.Player)return cb();window.onYouTubeIframeAPIReady=cb;if(!document.getElementById('ytapi')){const t=document.createElement('script');t.id='ytapi';t.src='https://www.youtube.com/iframe_api';t.onerror=()=>toast('Không tải được YouTube. Kiểm tra mạng.');document.head.append(t)}}
+function ytPlay(u){u=u.trim();const id=ytId(u),ls=ytList(u);if(!id&&!ls)return toast('Link YouTube chưa đúng, hãy dán lại nhé.');ytL=ls||null;cfg.yt=u;saveCfg();$('#ytbox').classList.remove('hide');
+ loadYT(()=>{if(ytp&&ytp.loadVideoById){ls?ytp.loadPlaylist({list:ls,listType:'playlist',index:0}):ytp.loadVideoById(id);return}
+  ytp=new YT.Player('ytp',{width:'100%',height:'180',videoId:ls&&!id?undefined:id,playerVars:Object.assign({autoplay:1,playsinline:1},ls?{list:ls,listType:'playlist'}:{}),events:{onReady:e=>{e.target.setVolume(+$('#yvol').value*100);if(ls)e.target.setLoop(ytLoop);e.target.playVideo()},onStateChange:e=>{if(e.data===0&&ytLoop&&!ytL)e.target.playVideo()},onError:()=>toast('Video này không cho phát nhúng, hãy thử link khác.')}})})}
+$('#ytGo').onclick=()=>ytPlay($('#ytu').value);
+$('#ytu').onpaste=()=>setTimeout(()=>ytPlay($('#ytu').value),60);$('#ytu').onkeydown=e=>{if(e.key=='Enter')ytPlay($('#ytu').value)};
+$('#ytPP').onclick=()=>{if(!ytp||!ytp.getPlayerState)return ytPlay($('#ytu').value);ytp.getPlayerState()==1?ytp.pauseVideo():ytp.playVideo()};
+$('#ytLp').onclick=e=>{ytLoop=!ytLoop;e.currentTarget.classList.toggle('on',ytLoop);if(ytp&&ytL)ytp.setLoop(ytLoop)};
+$('#yvol').oninput=e=>{if(ytp&&ytp.setVolume)ytp.setVolume(+e.target.value*100)};
+if(cfg.yt)$('#ytu').value=cfg.yt;
 </script>
 </body>
 </html>
